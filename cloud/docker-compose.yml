@@ -1,0 +1,82 @@
+# Cloud stack: broker, database, ingest, forecast and dashboard.
+# The same file runs on the development laptop and on the cloud VM.
+#
+#   copy .env.example .env        (then edit .env)
+#   docker compose up -d --build
+#   Grafana: http://localhost:3000
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto-data:/mosquitto/data
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: aqm
+      POSTGRES_USER: aqm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aqm -d aqm"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  ingest:
+    build:
+      context: .
+      dockerfile: ingest_service/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+    environment:
+      MQTT_HOST: mosquitto
+      MQTT_PORT: "1883"
+      DATABASE_URL: postgresql://aqm:${POSTGRES_PASSWORD}@db:5432/aqm
+
+  forecast:
+    build:
+      context: .
+      dockerfile: forecast_service/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://aqm:${POSTGRES_PASSWORD}@db:5432/aqm
+      CO2_LIMITS: ${CO2_LIMITS:-1000,1500,2000}
+      WARNING_LEAD_MINUTES: ${WARNING_LEAD_MINUTES:-30}
+      FORECAST_METHOD: ${FORECAST_METHOD:-drift}
+      WARNING_CONFIRM_MINUTES: ${WARNING_CONFIRM_MINUTES:-3}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+
+  grafana:
+    image: grafana/grafana-oss:11.2.0
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana-data:/var/lib/grafana
+
+volumes:
+  mosquitto-data:
+  db-data:
+  grafana-data:

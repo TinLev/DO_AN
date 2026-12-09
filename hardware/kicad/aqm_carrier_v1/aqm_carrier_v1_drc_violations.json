@@ -1,0 +1,13 @@
+{
+  "board": "D:\\LVT_HTT\\hardware\\kicad\\aqm_carrier_v1\\aqm_carrier_v1.kicad_pcb",
+  "timestamp": "2026-11-19T19:13:12",
+  "total_violations": 0,
+  "violation_counts": {},
+  "severity_counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  },
+  "category_counts": {},
+  "violations": []
+}

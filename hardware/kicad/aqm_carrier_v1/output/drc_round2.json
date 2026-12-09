@@ -1,0 +1,51 @@
+** Drc report for aqm_carrier_v1.kicad_pcb **
+** Created on 2026-11-19T19:11:47 **
+** Report includes: Errors, Warnings **
+
+** Found 11 DRC violations **
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(129.2000 mm, 138.7500 mm): PCB text 'J6 LCD 1:VCC 2:GND 3:SCL 4:SDA 5:DC 6:CS 7:RST 8:BL' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(179.0000 mm, 133.6000 mm): PCB text 'J4 APM2000 PM 1:5V 2:GND 3:SET 4:SDA 5:SCL' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(127.6000 mm, 110.8000 mm): PCB text 'J10 PIR 1:3V3 2:GND 3:OUT' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(128.3000 mm, 71.0000 mm): PCB text 'J7 FAN 1:GND 2:12V 3:TACH 4:PWM' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(133.2000 mm, 103.3000 mm): PCB text 'J9 BUZZER 1:5V 2:GND 3:SIG' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(135.3000 mm, 105.3000 mm): PCB text 'J8 RELAY 1:5V 2:GND 3:IN1 4:IN2' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(140.6000 mm, 111.0000 mm): PCB text 'J11 UART 1:3V3 2:GND 3:TX 4:RX' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(183.8000 mm, 118.4000 mm): PCB text 'JP1 VOC  1:5V 2:VCC 3:3V3' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(191.2000 mm, 73.6000 mm): PCB text 'J3 SHT30  1:3V3 2:GND 3:SCL 4:SDA' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(191.2000 mm, 96.8000 mm): PCB text 'J2 STCC4 CO2  1:3V3 2:GND 3:SCL 4:SDA' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(191.2000 mm, 120.3000 mm): PCB text 'J5 AGS10 VOC  1:VCC 2:GND 3:SDA 4:SCL' on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

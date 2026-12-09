@@ -1,0 +1,26 @@
+﻿aqm_carrier_v2 rebuild 2026-11-19 21:17
+board stage: V2 DRAFT; assumptions not measured: 29 of 29
+footprints on the board match the library (0 replaced in this run)
+ERC violations: 0
+schematic: 30 nets expected, 30 found; 114 pins expected; 33 parts with pins
+schematic: NETLIST OK
+routing: stitching: 13 GND vias added, cut-off pour area 1866 -> 119 mm2 (grid estimate)
+routing: tracks 508, vias 38, length 2340 mm, failed nets 0
+routing: saved
+legends: 50 labels written
+mechanical: display: centre (19.0, 96.2) mm from the board corner, diameter 38 mm, underside 11 mm above the board
+mechanical:   nearest tall part: U1 at 4.7 mm
+mechanical:   if the display lies on the OTHER side of its header it would cover: C2, J10, J11, J9, U1
+mechanical: USB plug: 28.4 x 35.0 mm from the ESP32 edge, underside 9 mm above the board
+mechanical:   nearest tall part: J4 at 5.6 mm
+mechanical:   gap between display and USB plug: 6.2 mm
+mechanical: MECHANICAL OK
+DRC violations: 0, unconnected: 0, schematic parity issues: 0
+rules in force: clearance 0.25 mm, track 0.3 mm, exclusions 0
+board: 30 nets expected, 30 found; 114 pins expected; 33 parts with pins
+board: NETLIST OK
+gerber zip: 9 files
+figures written to D:\LVT_HTT\thesis\figures
+review images: 5 PNG
+wrote phieu_do_linh_kien.md: 29/29 entries still ĐOÁN
+RESULT: ERC, netlist (schematic and board) and DRC passed; all files exported.

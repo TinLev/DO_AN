@@ -1,0 +1,19 @@
+﻿aqm_carrier_v1 rebuild 2026-11-19 20:53
+board stage: V1 DRAFT; assumptions not measured: 22 of 22
+footprints on the board match the library (0 replaced in this run)
+ERC violations: 0
+schematic: 30 nets expected, 30 found; 114 pins expected; 33 parts with pins
+schematic: NETLIST OK
+routing: stitching: 18 GND vias added, cut-off pour area 1855 -> 115 mm2 (grid estimate)
+routing: tracks 514, vias 43, length 1987 mm, failed nets 0
+routing: saved
+legends: 49 labels written
+DRC violations: 0, unconnected: 0, schematic parity issues: 0
+rules in force: clearance 0.25 mm, track 0.3 mm, exclusions 0
+board: 30 nets expected, 30 found; 114 pins expected; 33 parts with pins
+board: NETLIST OK
+gerber zip: 9 files
+figures written to D:\LVT_HTT\thesis\figures
+review images: 5 PNG
+wrote phieu_do_linh_kien.md: 22/22 entries still ĐOÁN
+RESULT: ERC, netlist (schematic and board) and DRC passed; all files exported.

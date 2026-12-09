@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aqm-forecast"
+version = "0.1.0"
+description = "Offline analysis and CO2 forecasting for the indoor air quality monitor"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+# CPU build: pip install torch --index-url https://download.pytorch.org/whl/cpu
+lstm = ["torch>=2.2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

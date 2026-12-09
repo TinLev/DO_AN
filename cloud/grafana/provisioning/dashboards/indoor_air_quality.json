@@ -1,0 +1,254 @@
+{
+  "uid": "aqm-indoor",
+  "title": "Chất lượng không khí trong nhà",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": false,
+  "refresh": "10s",
+  "time": { "from": "now-12h", "to": "now" },
+  "templating": {
+    "list": [
+      {
+        "name": "device",
+        "label": "Thiết bị",
+        "type": "query",
+        "datasource": { "type": "postgres", "uid": "aqm-postgres" },
+        "query": "SELECT DISTINCT device FROM telemetry ORDER BY device",
+        "refresh": 2,
+        "includeAll": false,
+        "multi": false
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "CO2 hiện tại",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 5 },
+      "datasource": { "type": "postgres", "uid": "aqm-postgres" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ppm",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 1000 },
+              { "color": "orange", "value": 1500 },
+              { "color": "red", "value": 2000 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT co2_f FROM telemetry WHERE device = '$device' AND agg = 0 ORDER BY ts DESC LIMIT 1"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Nhiệt độ",
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 5 },
+      "datasource": { "type": "postgres", "uid": "aqm-postgres" },
+      "fieldConfig": { "defaults": { "unit": "celsius", "decimals": 1 }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "none" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT temp FROM telemetry WHERE device = '$device' AND agg = 0 ORDER BY ts DESC LIMIT 1"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Độ ẩm",
+      "gridPos": { "x": 12, "y": 0, "w": 6, "h": 5 },
+      "datasource": { "type": "postgres", "uid": "aqm-postgres" },
+      "fieldConfig": { "defaults": { "unit": "humidity", "decimals": 1 }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "none" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT rh FROM telemetry WHERE device = '$device' AND agg = 0 ORDER BY ts DESC LIMIT 1"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Trạng thái thiết bị",
+      "gridPos": { "x": 18, "y": 0, "w": 6, "h": 5 },
+      "datasource": { "type": "postgres", "uid": "aqm-postgres" },
+      "fieldConfig": { "defaults": {}, "overrides": [] },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "/.*/" },
+        "colorMode": "none"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT state FROM device_status WHERE device = '$device'"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "CO2: đo, sau lọc và dự báo (ppm)",
+      "gridPos": { "x": 0, "y": 5, "w": 24, "h": 10 },
+      "datasource": { "type": "postgres", "uid": "aqm-postgres" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ppm",
+          "custom": { "lineWidth": 2, "fillOpacity": 0, "spanNulls": false, "thresholdsStyle": { "mode": "dashed" } },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "transparent", "value": null },
+              { "color": "yellow", "value": 1000 },
+              { "color": "orange", "value": 1500 },
+              { "color": "red", "value": 2000 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT ts AS \"time\", co2 AS \"Giá trị đo\", co2_f AS \"Sau lọc\" FROM telemetry WHERE device = '$device' AND agg = 0 AND $__timeFilter(ts) ORDER BY ts"
+        },
+        {
+          "refId": "B",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT made_at + horizon_min * interval '1 minute' AS \"time\", co2 AS \"Dự báo trước 15 phút\" FROM forecasts WHERE device = '$device' AND horizon_min = 15 AND $__timeFilter(made_at) ORDER BY made_at"
+        },
+        {
+          "refId": "C",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT ts AS \"time\", co2_f AS \"Trung bình 1 phút (gửi bù)\" FROM telemetry WHERE device = '$device' AND agg = 1 AND $__timeFilter(ts) ORDER BY ts"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Nhiệt độ (°C)",
+      "gridPos": { "x": 0, "y": 15, "w": 12, "h": 8 },
+      "datasource": { "type": "postgres", "uid": "aqm-postgres" },
+      "fieldConfig": { "defaults": { "unit": "celsius", "custom": { "lineWidth": 2 } }, "overrides": [] },
+      "options": { "legend": { "showLegend": false } },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT ts AS \"time\", temp AS \"Nhiệt độ\" FROM telemetry WHERE device = '$device' AND agg = 0 AND $__timeFilter(ts) ORDER BY ts"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Độ ẩm tương đối (%)",
+      "gridPos": { "x": 12, "y": 15, "w": 12, "h": 8 },
+      "datasource": { "type": "postgres", "uid": "aqm-postgres" },
+      "fieldConfig": { "defaults": { "unit": "humidity", "custom": { "lineWidth": 2 } }, "overrides": [] },
+      "options": { "legend": { "showLegend": false } },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT ts AS \"time\", rh AS \"Độ ẩm\" FROM telemetry WHERE device = '$device' AND agg = 0 AND $__timeFilter(ts) ORDER BY ts"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "TVOC (ppb)",
+      "gridPos": { "x": 0, "y": 23, "w": 12, "h": 8 },
+      "datasource": { "type": "postgres", "uid": "aqm-postgres" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ppb",
+          "custom": { "lineWidth": 2, "thresholdsStyle": { "mode": "line" } },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "transparent", "value": null },
+              { "color": "yellow", "value": 500 },
+              { "color": "orange", "value": 1500 },
+              { "color": "red", "value": 3000 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT ts AS \"time\", tvoc AS \"Giá trị đo\", tvoc_f AS \"Sau lọc\" FROM telemetry WHERE device = '$device' AND agg = 0 AND $__timeFilter(ts) ORDER BY ts"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Bụi mịn PM2.5 (µg/m³)",
+      "gridPos": { "x": 12, "y": 23, "w": 12, "h": 8 },
+      "datasource": { "type": "postgres", "uid": "aqm-postgres" },
+      "fieldConfig": { "defaults": { "unit": "conμgm3", "custom": { "lineWidth": 2 } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT ts AS \"time\", pm25 AS \"Giá trị đo\", pm25_f AS \"Sau lọc\" FROM telemetry WHERE device = '$device' AND agg = 0 AND $__timeFilter(ts) ORDER BY ts"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "Sự kiện cảnh báo",
+      "gridPos": { "x": 0, "y": 31, "w": 24, "h": 7 },
+      "datasource": { "type": "postgres", "uid": "aqm-postgres" },
+      "fieldConfig": { "defaults": {}, "overrides": [] },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT ts AS \"Thời gian\", quantity AS \"Đại lượng\", from_level AS \"Từ mức\", to_level AS \"Sang mức\", value AS \"Giá trị\" FROM events WHERE device = '$device' AND $__timeFilter(ts) ORDER BY ts DESC LIMIT 50"
+        }
+      ]
+    }
+  ]
+}

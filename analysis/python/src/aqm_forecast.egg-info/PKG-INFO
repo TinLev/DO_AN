@@ -1,0 +1,8 @@
+Metadata-Version: 2.4
+Name: aqm-forecast
+Version: 0.1.0
+Summary: Offline analysis and CO2 forecasting for the indoor air quality monitor
+Requires-Python: >=3.10
+Requires-Dist: numpy>=1.26
+Requires-Dist: pandas>=2.1
+Requires-Dist: matplotlib>=3.8

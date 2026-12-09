@@ -1,0 +1,11 @@
+# Local stack for bench testing: an MQTT broker on the development laptop.
+#   docker compose -f docker-compose.local.yml up -d
+#   docker compose -f docker-compose.local.yml exec mosquitto mosquitto_sub -t "aqm/#" -v
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro

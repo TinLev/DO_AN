@@ -1,0 +1,16 @@
+apiVersion: 1
+
+datasources:
+  - name: AQM
+    uid: aqm-postgres
+    type: postgres
+    access: proxy
+    url: db:5432
+    user: aqm
+    isDefault: true
+    jsonData:
+      database: aqm
+      sslmode: disable
+      postgresVersion: 1600
+    secureJsonData:
+      password: $POSTGRES_PASSWORD
